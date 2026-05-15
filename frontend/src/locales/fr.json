@@ -1,0 +1,112 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "blog": "Blog",
+    "contact": "Contact",
+    "quote": "Devis",
+    "appointment": "Rendez-vous"
+  },
+  "hero": {
+    "tagline": "Agence Digitale Créative",
+    "title_1": "Démystifier",
+    "title_2": "l'excellence",
+    "title_3": "digitale",
+    "subtitle": "Nous transformons vos idées en expériences digitales mémorables. Design, code et stratégie au service de votre marque.",
+    "cta_primary": "Démarrer un projet",
+    "cta_secondary": "Voir nos travaux"
+  },
+  "stats": {
+    "projects": "Projets livrés",
+    "clients": "Clients satisfaits",
+    "years": "Années d'expérience",
+    "awards": "Récompenses"
+  },
+  "services": {
+    "title": "Ce que nous offrons",
+    "tagline": "Nos expertises",
+    "subtitle": "Une suite complète de services pour propulser votre présence digitale."
+  },
+  "portfolio": {
+    "title": "Réalisations",
+    "tagline": "Notre travail",
+    "subtitle": "Des projets dont nous sommes fiers."
+  },
+  "about": {
+    "title": "Une équipe passionnée",
+    "tagline": "À propos",
+    "subtitle": "Nous sommes une agence indépendante composée de designers, développeurs et stratèges.",
+    "mission": "Notre mission",
+    "mission_text": "Aider les marques ambitieuses à se démarquer grâce à un design intentionnel et une exécution technique sans compromis.",
+    "team": "L'équipe"
+  },
+  "testimonials": {
+    "title": "Ils nous font confiance",
+    "tagline": "Témoignages"
+  },
+  "blog": {
+    "title": "Idées & inspirations",
+    "tagline": "Journal",
+    "read_more": "Lire l'article"
+  },
+  "contact": {
+    "title": "Discutons de votre projet",
+    "tagline": "Contact",
+    "name": "Nom complet",
+    "email": "Email",
+    "subject": "Sujet",
+    "message": "Votre message",
+    "send": "Envoyer",
+    "success": "Message envoyé avec succès !"
+  },
+  "quote": {
+    "title": "Demande de devis",
+    "tagline": "Estimation gratuite",
+    "subtitle": "Sélectionnez les services et recevez votre devis personnalisé en PDF.",
+    "company": "Entreprise",
+    "phone": "Téléphone",
+    "budget": "Budget estimé (€)",
+    "deadline": "Délai souhaité",
+    "select_services": "Choisir les services",
+    "total": "Total estimé",
+    "submit": "Recevoir mon devis",
+    "success": "Devis envoyé ! Vérifiez votre email."
+  },
+  "appointment": {
+    "title": "Prendre rendez-vous",
+    "tagline": "Planification",
+    "subtitle": "Réservez un créneau pour discuter de votre projet.",
+    "date": "Date et heure",
+    "subject": "Sujet du RDV",
+    "notes": "Notes",
+    "submit": "Réserver",
+    "success": "RDV demandé. Confirmation par email."
+  },
+  "newsletter": {
+    "title": "Restez inspiré",
+    "subtitle": "Recevez nos dernières actualités et conseils.",
+    "placeholder": "Votre email",
+    "subscribe": "S'inscrire",
+    "success": "Merci pour votre inscription !"
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "tagline": "FAQ"
+  },
+  "footer": {
+    "rights": "Tous droits réservés.",
+    "made_with": "Conçu avec passion"
+  },
+  "chatbot": {
+    "title": "Nova Assistant",
+    "placeholder": "Posez votre question...",
+    "welcome": "Bonjour ! Comment puis-je vous aider aujourd'hui ?"
+  },
+  "admin": {
+    "login": "Connexion admin",
+    "dashboard": "Dashboard",
+    "logout": "Déconnexion"
+  }
+}

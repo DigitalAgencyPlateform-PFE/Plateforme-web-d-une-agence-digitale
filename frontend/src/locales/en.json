@@ -1,0 +1,75 @@
+{
+  "nav": {
+    "home": "Home", "about": "About", "services": "Services",
+    "portfolio": "Portfolio", "blog": "Blog", "contact": "Contact",
+    "quote": "Quote", "appointment": "Appointment"
+  },
+  "hero": {
+    "tagline": "Creative Digital Agency",
+    "title_1": "Demystifying",
+    "title_2": "digital agency",
+    "title_3": "excellence",
+    "subtitle": "We transform your ideas into memorable digital experiences. Design, code and strategy serving your brand.",
+    "cta_primary": "Start a project",
+    "cta_secondary": "See our work"
+  },
+  "stats": {
+    "projects": "Projects delivered", "clients": "Happy clients",
+    "years": "Years of experience", "awards": "Awards"
+  },
+  "services": {
+    "title": "What we offer",
+    "tagline": "Our expertise",
+    "subtitle": "A full suite of services to boost your digital presence."
+  },
+  "portfolio": {
+    "title": "Selected work",
+    "tagline": "Our work",
+    "subtitle": "Projects we are proud of."
+  },
+  "about": {
+    "title": "A passionate team",
+    "tagline": "About",
+    "subtitle": "We are an independent agency of designers, developers and strategists.",
+    "mission": "Our mission",
+    "mission_text": "Helping ambitious brands stand out through intentional design and uncompromising technical execution.",
+    "team": "The team"
+  },
+  "testimonials": { "title": "They trust us", "tagline": "Testimonials" },
+  "blog": { "title": "Ideas & inspiration", "tagline": "Journal", "read_more": "Read article" },
+  "contact": {
+    "title": "Let's talk about your project",
+    "tagline": "Contact",
+    "name": "Full name", "email": "Email", "subject": "Subject",
+    "message": "Your message", "send": "Send",
+    "success": "Message sent successfully!"
+  },
+  "quote": {
+    "title": "Request a quote", "tagline": "Free estimate",
+    "subtitle": "Select services and receive your personalized PDF quote.",
+    "company": "Company", "phone": "Phone",
+    "budget": "Estimated budget (€)", "deadline": "Desired deadline",
+    "select_services": "Choose services", "total": "Estimated total",
+    "submit": "Get my quote", "success": "Quote sent! Check your email."
+  },
+  "appointment": {
+    "title": "Book an appointment", "tagline": "Scheduling",
+    "subtitle": "Book a slot to discuss your project.",
+    "date": "Date & time", "subject": "Subject", "notes": "Notes",
+    "submit": "Book", "success": "Appointment requested. Confirmation by email."
+  },
+  "newsletter": {
+    "title": "Stay inspired",
+    "subtitle": "Get our latest news and tips.",
+    "placeholder": "Your email", "subscribe": "Subscribe",
+    "success": "Thanks for subscribing!"
+  },
+  "faq": { "title": "Frequently asked questions", "tagline": "FAQ" },
+  "footer": { "rights": "All rights reserved.", "made_with": "Crafted with love" },
+  "chatbot": {
+    "title": "Nova Assistant",
+    "placeholder": "Ask your question...",
+    "welcome": "Hello! How can I help you today?"
+  },
+  "admin": { "login": "Admin login", "dashboard": "Dashboard", "logout": "Logout" }
+}

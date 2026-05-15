@@ -1,0 +1,295 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ── UTILISATEURS ──────────────────────────────────────────────────────────────
+
+model User {
+  id            Int      @id @default(autoincrement())
+  name          String   @db.VarChar(120)
+  email         String   @unique @db.VarChar(180)
+  password_hash String   @db.VarChar(255)
+  role          String   @default("admin") @db.VarChar(20)
+  phone     String?  @db.VarChar(40)
+  photo_url String?  @db.VarChar(500)
+  theme     String   @default("light") @db.VarChar(10)
+  created_at    DateTime @default(now())
+
+  @@map("users")
+}
+
+// ── SERVICES ──────────────────────────────────────────────────────────────────
+
+model Service {
+  id             Int               @id @default(autoincrement())
+  slug           String            @unique @db.VarChar(180)
+  title_fr       String            @db.VarChar(200)
+  title_en       String            @db.VarChar(200)
+  excerpt_fr     String?           @db.Text
+  excerpt_en     String?           @db.Text
+  description_fr String?           @db.LongText
+  description_en String?           @db.LongText
+  icon           String?           @db.VarChar(80)
+  image_url      String?           @db.VarChar(500)
+  base_price     Decimal           @default(0.00) @db.Decimal(10, 2)
+  active         Boolean           @default(true)
+  created_at     DateTime          @default(now())
+  questions      ServiceQuestion[]
+
+  @@map("services")
+}
+
+model ServiceQuestion {
+  id         Int       @id @default(autoincrement())
+  serviceId  Int       @map("service_id")
+  label_fr   String    @db.VarChar(500)
+  label_en   String    @db.VarChar(500)
+  field_type String    @default("text") @db.VarChar(30)
+  options_fr String?   @db.Text
+  options_en String?   @db.Text
+  required   Boolean?  @default(false)
+  active     Boolean?  @default(true)
+  order      Int?      @default(0)
+  created_at DateTime? @default(now()) @db.DateTime(0)
+  service    Service   @relation(fields: [serviceId], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_sq_service")
+
+  @@index([serviceId, order], map: "idx_sq_service")
+  @@map("service_questions")
+}
+
+// ── PORTFOLIO ─────────────────────────────────────────────────────────────────
+
+model Portfolio {
+  id             Int      @id @default(autoincrement())
+  slug           String   @unique @db.VarChar(180)
+  title          String   @db.VarChar(200)
+  client         String?  @db.VarChar(150)
+  category       String?  @db.VarChar(100)
+  description_fr String?  @db.Text
+  description_en String?  @db.Text
+  cover_url      String?  @db.VarChar(500)
+  url            String?  @db.VarChar(500)
+  year           Int?
+  created_at     DateTime @default(now())
+
+  @@map("portfolio")
+}
+
+// ── BLOG ──────────────────────────────────────────────────────────────────────
+
+model BlogPost {
+  id           Int      @id @default(autoincrement())
+  slug         String   @unique @db.VarChar(180)
+  title_fr     String   @db.VarChar(220)
+  title_en     String   @db.VarChar(220)
+  excerpt_fr   String?  @db.Text
+  excerpt_en   String?  @db.Text
+  content_fr   String?  @db.LongText
+  content_en   String?  @db.LongText
+  cover_url    String?  @db.VarChar(500)
+  author       String?  @db.VarChar(120)
+  published    Boolean  @default(true)
+  published_at DateTime @default(now())
+
+  @@map("blog_posts")
+}
+
+// ── ÉQUIPE ────────────────────────────────────────────────────────────────────
+
+model TeamMember {
+  id        Int     @id @default(autoincrement())
+  name      String  @db.VarChar(120)
+  role_fr   String? @db.VarChar(120)
+  role_en   String? @db.VarChar(120)
+  photo_url String? @db.VarChar(500)
+  bio_fr    String? @db.Text
+  bio_en    String? @db.Text
+  socials   String? @db.LongText
+
+  @@map("team_members")
+}
+
+// ── TÉMOIGNAGES ───────────────────────────────────────────────────────────────
+
+model Testimonial {
+  id          Int      @id @default(autoincrement())
+  client_name String   @db.VarChar(150)
+  company     String?  @db.VarChar(150)
+  message_fr  String?  @db.Text
+  message_en  String?  @db.Text
+  rating      Int      @default(5)
+  avatar_url  String?  @db.VarChar(500)
+  created_at  DateTime @default(now())
+
+  @@map("testimonials")
+}
+
+// ── FAQ ───────────────────────────────────────────────────────────────────────
+
+model Faq {
+  id          Int      @id @default(autoincrement())
+  question_fr String   @db.Text
+  question_en String?  @db.Text        // ← nullable
+  answer_fr   String   @db.Text
+  answer_en   String?  @db.Text        // ← nullable
+  category    String?  @db.VarChar(80)
+  position    Int      @default(0)
+  active      Boolean  @default(true)  // ← champ manquant
+  created_at  DateTime @default(now())
+
+  @@map("faqs")
+}
+
+// ── DEVIS ─────────────────────────────────────────────────────────────────────
+
+model Quote {
+  id              Int      @id @default(autoincrement())
+  full_name       String   @db.VarChar(160)
+  email           String   @db.VarChar(180)
+  phone           String?  @db.VarChar(40)
+  company         String?  @db.VarChar(160)
+  service_ids     String?  @db.LongText
+  service_details String?  @db.LongText
+  budget          Decimal? @db.Decimal(10, 2)
+  deadline        String?  @db.VarChar(80)
+  message         String?  @db.Text
+  status          String   @default("new") @db.VarChar(20)
+  pdf_url         String?  @db.VarChar(500)
+  total_price     Decimal? @db.Decimal(10, 2)
+  created_at      DateTime @default(now())
+
+  @@map("quotes")
+}
+
+// ── RENDEZ-VOUS ───────────────────────────────────────────────────────────────
+
+model Appointment {
+  id         Int      @id @default(autoincrement())
+  full_name  String   @db.VarChar(160)
+  email      String   @db.VarChar(180)
+  phone      String?  @db.VarChar(40)
+  subject    String?  @db.VarChar(220)
+  date_time  DateTime
+  notes      String?  @db.Text
+  status     String   @default("pending") @db.VarChar(20)
+  created_at DateTime @default(now())
+
+  @@map("appointments")
+}
+
+// ── MESSAGES CONTACT ──────────────────────────────────────────────────────────
+
+model ContactMessage {
+  id         Int      @id @default(autoincrement())
+  full_name  String   @db.VarChar(160)
+  email      String   @db.VarChar(180)
+  subject    String?  @db.VarChar(220)
+  message    String   @db.Text
+  read_flag  Boolean  @default(false)
+  created_at DateTime @default(now())
+
+  @@map("contact_messages")
+}
+
+// ── NEWSLETTER ────────────────────────────────────────────────────────────────
+
+model NewsletterSubscriber {
+  id         Int      @id @default(autoincrement())
+  email      String   @unique @db.VarChar(180)
+  active     Boolean  @default(true)
+  created_at DateTime @default(now())
+
+  @@map("newsletter_subscribers")
+}
+
+// ── CHAT ──────────────────────────────────────────────────────────────────────
+
+model ChatMessage {
+  id         Int      @id @default(autoincrement())
+  session_id String   @db.VarChar(80)
+  role       String   @db.VarChar(20)
+  content    String   @db.Text
+  language   String   @default("fr") @db.VarChar(5)
+  created_at DateTime @default(now())
+
+  @@index([session_id])
+  @@map("chat_messages")
+}
+
+
+// ── ANALYTICS ─────────────────────────────────────────────────────────────────
+
+model PageVisit {
+  id         Int      @id @default(autoincrement())
+  path       String   @db.VarChar(300)
+  referrer   String?  @db.VarChar(500)
+  ip         String?  @db.VarChar(60)
+  user_agent String?  @db.VarChar(500)
+  visited_at DateTime @default(now())
+
+  @@index([path])
+  @@index([visited_at])
+  @@map("page_visits")
+}
+
+// ── PARAMÈTRES GLOBAUX ────────────────────────────────────────────────────────
+// Utilisé pour recruitment_active, maintenance_mode, etc.
+
+model Setting {
+  key        String   @id @db.VarChar(100)
+  value      String   @db.Text
+  updated_at DateTime @updatedAt
+
+  @@map("settings")
+}
+
+// ── RECRUTEMENT ───────────────────────────────────────────────────────────────
+
+model JobOffer {
+  id           Int                      @id @default(autoincrement())
+  title        String                   @db.VarChar(200)
+  department   String?                  @db.VarChar(100)
+  location     String?                  @db.VarChar(150)
+  type         String                   @default("CDI") @db.VarChar(20)
+  description  String?                  @db.LongText
+  requirements String?                  @db.Text
+  active       Boolean                  @default(true)
+  created_at   DateTime                 @default(now())
+  applications RecruitmentApplication[]
+
+  @@map("job_offers")
+}
+
+model RecruitmentApplication {
+  id                         Int       @id @default(autoincrement())
+  full_name                  String    @db.VarChar(160)
+  email                      String    @db.VarChar(180)
+  phone                      String?   @db.VarChar(40)
+  birth_date                 DateTime? @db.Date
+  city                       String?   @db.VarChar(100)
+  linkedin_url               String?   @db.VarChar(500)
+  portfolio_url              String?   @db.VarChar(500)
+  job_offer_id               Int?
+  position_desired           String    @db.VarChar(200)
+  experience_years           Int       @default(0)
+  availability_date          DateTime? @db.Date
+  cv_filename                String    @db.VarChar(300)
+  cv_original_name           String    @db.VarChar(300)
+  cover_letter_filename      String?   @db.VarChar(300)
+  cover_letter_original_name String?   @db.VarChar(300)
+  message                    String?   @db.Text
+  status                     String    @default("pending") @db.VarChar(20)
+  admin_notes                String?   @db.Text
+  reviewed_at                DateTime?
+  created_at                 DateTime  @default(now())
+  job_offer                  JobOffer? @relation(fields: [job_offer_id], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([created_at])
+  @@map("recruitment_applications")
+}
